@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>기관 안내 - 맘편한 임산부 우선이용</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div class="container">
+    <header class="main-header">
+      <div class="logo-section">
+        <!-- 부천시 + 기관명 텍스트 로고 -->
+        <div class="text-logo">
+          <span class="logo-city">부천시</span>
+          <span class="logo-inst" id="logoInstName">기관명</span>
+        </div>
+      </div>
+      <h1>맘편한 임산부<br>우선이용</h1>
+      <p class="subtitle">증진강좌 프리패스 신청</p>
+    </header>
+
+    <main>
+      <div class="nav-tabs">
+        <a href="index.html" class="nav-tab">← 돌아가기</a>
+        <a href="#" class="nav-tab active" id="instTab">기관명</a>
+      </div>
+
+      <section class="card input-card">
+        <div class="card-header">
+          <span class="badge">STEP 1</span>
+          <h2>출산일을 입력해주세요</h2>
+          <p class="desc">산후 100일~1년 감정노동자 대상</p>
+        </div>
+
+        <div class="date-input-group">
+          <label for="birthDate">출산일</label>
+          <input type="date" id="birthDate" class="date-input">
+        </div>
+
+        <div id="calculatedInfo" class="calculated-info hidden">
+          <div class="status-message"></div>
+        </div>
+      </section>
+
+      <section id="programButtons" class="program-buttons hidden">
+        <h2 class="section-title">📚 참여 가능한 프로그램</h2>
+        <div class="buttons-grid" id="buttonsGrid"></div>
+      </section>
+
+      <section class="info-section">
+        <h3>📋 프리패스 안내</h3>
+        <ul class="info-list">
+          <li>정원의 <strong>10%(2명)</strong>를 임산부 프리패스로 배정</li>
+          <li><strong>선착순</strong>으로 접수됩니다</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2024 부천여성청소년재단. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal()">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const instType = urlParams.get('type') || 'health';
+    window.institution = instType;
+
+    const instNames = {
+      'health': '건강가정지원센터',
+      'women': '여성회관',
+      'youth': '여성청소년센터'
+    };
+
+    const instName = instNames[instType] || '기관';
+    document.getElementById('logoInstName').textContent = instName;
+    document.getElementById('instTab').textContent = instName;
+    document.title = instName + ' - 맘편한 임산부 우선이용';
+  </script>
+</body>
+</html>
